@@ -1,2 +1,1 @@
-# animal
-add animal and like it
+This is a React Starter Project for use in Stephen Grider's courses on Udemy.

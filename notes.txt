@@ -1,0 +1,121 @@
+state: how to change your app
+
+dependancies
+- npm install
+
+using app
+- npm start
+
+app overview
+- use react for dynamic content
+- add animal, add picture of animal
+- show tiny heart that grows as user clicks
+
+initial app setup
+- npm start
+- files: index.js, App.js, AnimalShow.js
+- add animals, prob w/ props.
+
+introducing the event system
+- short term goal: add animal button, animals to show = 0,
+  then increment number
+- detect user clicking => event system
+- update content on screen => state system 
+
+events in detail
+1. decide what event to watch
+2. create a function
+3. name function handle+eventName. good practice
+4. pass function as prop to a plain element
+5. pass function using valid name. ex. onClick, onMouseOver
+6. pass a reference to the function, don't call it. so no ()
+events: reactjs.org/docs/events/html, link broken
+  - onClick
+  - onChange
+
+variations on event handlers
+- can pass function directly with function() or arrow function
+
+introducing the state system
+- event system tell us something happened.
+- state system changes the screen
+- animals to show: 0 => count = 0, add 1 when clicked
+- rerender content on screen w/ each update 
+
+more on state
+- state
+  - data that changes as user interacts w/ app
+  - when data changes, react will updat content
+  - one and only way to change content react shows
+1. define piece of state
+2. give a value
+3. use in component
+4. update when user does something
+- ex const [count, setCount] = useState(0);
+  - if want count=123 => setCount(123)
+
+understanding the re-rendering process
+
+
+why array destructuring
+- js feature to array destructure
+- ex const [count, setCount] = useState(0);
+  - [] to assign args from array
+  - useState is a array for the ease of the programmer
+
+back to the app
+- add picture of animal. add at random
+- state design. next app more complex design.
+- app component. animals state, [].
+  change state, add 'cow' or 'bird'
+  show new copy of AnimalShow component.
+    - customize, type: pass down prop 'cow'
+      second prop is 'bird'
+
+picking a random element
+- create function that returns random animal/string
+- NO: animals.push(getRandomAnimal());
+  - modifies a piece of state. BAD
+- YES: setAnimals([...animals, getRandomAnimal()]);
+
+list building in react 
+- animalShow prop take in string. decided prop is type.
+- show list to user.
+- want to transform each element in the array into a component.
+- map function 
+- map, pass into magic function/component, render on screen
+  - map function transfrom array from ['cat', 'horse'] into 
+  [<AnimalShow type="cat"/>, <AnimalShow type="horse"/>]
+  - same as writing out <AnimalShow type={animals[0]}/> and so on...
+- key won't make too big of a difference on this project. but other 
+  projects the key will be very important.
+- next images and display heart
+
+loading and showing SVG
+- import pictures, then add it to <img />
+- add heart and sacle image soon
+
+increase image size
+- event and state
+- watch div for clicks
+- style to control heart size
+
+adding custom css
+- App.css: for button and rendered animals  
+- AnimalShow.css: for animal and heart 
+- ex. import './App.css'
+  - no need to make variable and import from
+  - want to immediately load up onto browser
+- styling => need to add classNames. to target and style
+
+final styling
+- go through css because all about react 
+
+wrap up and review
+- events 6 steps
+  - pass reference, do not invoke w/ ()
+- state. data change w/ interaction and update on screen
+- useState. counter, setter and initial value 
+- building list, and mapping element. <= transformation
+
+
